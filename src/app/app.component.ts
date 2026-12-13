@@ -9,6 +9,7 @@ import {
   NgZone,
   OnDestroy,
   PLATFORM_ID,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   AbstractControl,
@@ -573,6 +574,7 @@ export function extractPatientDataFromMessage(
 @Component({
   selector: 'app-root',
   imports: [ReactiveFormsModule, MaskitoDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
 })
 export class AppComponent implements AfterViewInit, OnDestroy {
