@@ -1,0 +1,235 @@
+/* Mapa corporal (Creative Lab da Cafeína Dev): texto em marrom AA, laranja só nas formas. */
+:host {
+  display: block;
+  --mc-orange: #f68c1b;
+  --mc-cream: #fde6c3;
+  --mc-ink: #2b1600;
+  --mc-brown: #7a3d00;
+}
+
+.mc {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 2rem;
+  background: #fff8ee;
+  color: var(--mc-ink);
+  text-align: left;
+}
+
+.mc-layout {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mc-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 26rem;
+  overflow: visible;
+}
+
+.mc-figure .mc-body > *,
+.mc-figure [data-region] {
+  fill: var(--mc-cream);
+  stroke: var(--mc-brown);
+  stroke-width: 1.5;
+}
+
+.mc-figure [data-region] {
+  cursor: pointer;
+}
+
+.mc-options {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mc-options legend {
+  margin-bottom: 0.5rem;
+  font-family: 'Oswald', Arial, Helvetica, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.mc-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.mc-option:hover {
+  background: var(--mc-cream);
+}
+
+.mc-option input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--mc-brown);
+}
+
+.mc-option span {
+  display: grid;
+  color: var(--mc-brown);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.mc-option strong {
+  color: var(--mc-ink);
+  font-size: 1rem;
+}
+
+.mc-result {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(122 61 0 / 0.25);
+}
+
+.mc-result h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mc-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-specs li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--mc-orange);
+  color: var(--mc-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.mc-empty,
+.mc-note,
+.mc-status {
+  margin: 0;
+  color: var(--mc-brown);
+  font-size: 0.875rem;
+}
+
+.mc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mc-cta {
+  background: var(--mc-brown);
+  border-color: var(--mc-brown);
+  color: #fff;
+}
+
+.mc-reset {
+  color: var(--mc-ink);
+}
+
+/* Sem :has(), todas as especialidades ficam visíveis. */
+@supports selector(:has(*)) {
+  .mc-specs li {
+    display: none;
+  }
+  .mc:has(input:checked) .mc-empty {
+    display: none;
+  }
+
+  .mc:has(#mc-cabeca:checked) [data-region='cabeca'],
+  .mc:has(#mc-ouvidos:checked) [data-region='ouvidos'],
+  .mc:has(#mc-rosto:checked) [data-region='rosto'],
+  .mc:has(#mc-pescoco:checked) [data-region='pescoco'],
+  .mc:has(#mc-coluna:checked) [data-region='coluna'],
+  .mc:has(#mc-maos:checked) [data-region='maos'],
+  .mc:has(#mc-quadril:checked) [data-region='quadril'],
+  .mc:has(#mc-joelhos:checked) [data-region='joelhos'],
+  .mc:has(#mc-pes:checked) [data-region='pes'] {
+    fill: var(--mc-orange);
+    stroke: var(--mc-ink);
+    stroke-width: 2.5;
+  }
+  .mc:has(#mc-cabeca:focus-visible) [data-region='cabeca'],
+  .mc:has(#mc-ouvidos:focus-visible) [data-region='ouvidos'],
+  .mc:has(#mc-rosto:focus-visible) [data-region='rosto'],
+  .mc:has(#mc-pescoco:focus-visible) [data-region='pescoco'],
+  .mc:has(#mc-coluna:focus-visible) [data-region='coluna'],
+  .mc:has(#mc-maos:focus-visible) [data-region='maos'],
+  .mc:has(#mc-quadril:focus-visible) [data-region='quadril'],
+  .mc:has(#mc-joelhos:focus-visible) [data-region='joelhos'],
+  .mc:has(#mc-pes:focus-visible) [data-region='pes'] {
+    stroke-width: 4;
+  }
+  .mc:has(#mc-corpo:checked) :is(.mc-body > *, [data-region]) {
+    stroke: var(--mc-ink);
+    stroke-width: 2.5;
+  }
+  .mc:has(#mc-cabeca:checked) [data-spec='cefaleia'] {
+    display: block;
+  }
+  .mc:has(#mc-ouvidos:checked) [data-spec='vestibular'] {
+    display: block;
+  }
+  .mc:has(#mc-ouvidos:checked) [data-spec='zumbido'] {
+    display: block;
+  }
+  .mc:has(#mc-rosto:checked) [data-spec='dtm'] {
+    display: block;
+  }
+  .mc:has(#mc-rosto:checked) [data-spec='facial'] {
+    display: block;
+  }
+  .mc:has(#mc-pescoco:checked) [data-spec='ortopedia'],
+  .mc:has(#mc-coluna:checked) [data-spec='ortopedia'],
+  .mc:has(#mc-maos:checked) [data-spec='ortopedia'],
+  .mc:has(#mc-quadril:checked) [data-spec='ortopedia'],
+  .mc:has(#mc-joelhos:checked) [data-spec='ortopedia'] {
+    display: block;
+  }
+  .mc:has(#mc-maos:checked) [data-spec='reumato'],
+  .mc:has(#mc-corpo:checked) [data-spec='reumato'] {
+    display: block;
+  }
+  .mc:has(#mc-quadril:checked) [data-spec='geronto'],
+  .mc:has(#mc-pes:checked) [data-spec='geronto'] {
+    display: block;
+  }
+  .mc:has(#mc-pes:checked) [data-spec='neuro'],
+  .mc:has(#mc-corpo:checked) [data-spec='neuro'] {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .mc {
+    padding: 1rem;
+  }
+  .mc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mc-figure {
+    max-width: 9rem;
+    justify-self: center;
+  }
+}

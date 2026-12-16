@@ -24,6 +24,7 @@ import type { MaskitoMaskExpression, MaskitoOptions } from '@maskito/core';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { firstValueFrom } from 'rxjs';
+import { MapaCorporalComponent } from './mapa-corporal/mapa-corporal.component';
 import {
   buildRichFinalReply,
   buildWhatsAppHandoffMessage,
@@ -573,7 +574,7 @@ export function extractPatientDataFromMessage(
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, MaskitoDirective],
+  imports: [ReactiveFormsModule, MaskitoDirective, MapaCorporalComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.component.html',
 })
@@ -687,6 +688,12 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   }
 
   private definirSaudacao() {
+    // No pré-render a hora é a do build: uma saudação neutra evita "Boa noite" de manhã.
+    if (!isPlatformBrowser(this.platformId)) {
+      this.saudacao = 'Olá';
+      return;
+    }
+
     const hora = new Date().getHours();
 
     if (hora >= 5 && hora < 12) {
@@ -979,6 +986,23 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     window.removeEventListener('pagehide', this.boundPageHide);
     window.removeEventListener('beforeunload', this.boundBeforeUnload);
     document.removeEventListener('visibilitychange', this.boundVisibilityChange);
+  }
+
+  // O mapa corporal leva as regiões marcadas para o campo do pré-atendimento.
+  receberDoMapaCorporal(texto: string) {
+    if (this.mensagemControl.disabled) {
+      return;
+    }
+    const atual = this.mensagemControl.getRawValue().trim();
+    this.mensagemControl.setValue(atual ? `${atual}\n${texto}` : texto);
+
+    const textarea = this.elementRef.nativeElement.querySelector(
+      'textarea'
+    ) as HTMLTextAreaElement | null;
+    document.getElementById('agendamento')?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+    textarea?.focus({ preventScroll: true });
   }
 
   sincronizarMensagemDoCampo(event: Event) {

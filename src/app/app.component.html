@@ -798,7 +798,7 @@
           </g>
         </g>
       </svg>
-      <header id="cabecalho">
+      <div id="cabecalho">
         <h1
           class="mb-2 text-4xl sm:text-6xl font-extrabold text-balance tracking-tight"
         >
@@ -808,12 +808,12 @@
           Fisioterapia Domiciliar que Cuida de Você Por Inteiro!
         </p>
         <a
-          href="#sintomas"
+          href="#mapa-corporal"
           class="btn btn-secondary btn-lg rounded-full shadow-none border-0"
         >
           O que você sente?
         </a>
-      </header>
+      </div>
       <div
         id="diferencial"
         class="flex gap-4 md:gap-6 flex-col md:flex-row mt-10 text-left"
@@ -887,6 +887,7 @@
     </div>
   </div>
 </header>
+<main id="conteudo">
 <section
   id="sintomas"
   class="bg-secondary bg-[url('/assets/marca-dagua.svg')] bg-size-[auto_90%] bg-right bg-no-repeat"
@@ -896,7 +897,7 @@
   >
     <div class="text-center md:text-right lg:container pr-0 md:pr-10 w-full">
       <div class="px-4">
-        <h3 class="text-4xl font-extrabold">Você sente que...</h3>
+        <h2 class="text-4xl font-extrabold">Você sente que...</h2>
         <ul class="mt-5 text-xl">
           <li class="mb-3 font-medium">
             <span class="bg-secondary">
@@ -912,13 +913,13 @@
           </li>
           <li class="mb-3 font-medium">
             <span class="bg-secondary">
-              <strong>Seu corpo perde força</strong> com o tempo e não saber
+              <strong>Seu corpo perde força</strong> com o tempo e você não sabe
               como mudar isso?
             </span>
           </li>
           <li class="mb-3 font-medium">
             <span class="bg-secondary">
-              As dores musculares não te deixa trabalhar ou se divertir?
+              As dores musculares não te deixam trabalhar ou se divertir?
             </span>
           </li>
         </ul>
@@ -935,17 +936,39 @@
   </div>
 </section>
 
+<section
+  id="mapa-corporal"
+  class="bg-primary px-4 py-16"
+  aria-labelledby="mapa-corporal-titulo"
+>
+  <div class="container mx-auto max-w-4xl">
+    <h2
+      id="mapa-corporal-titulo"
+      class="text-4xl font-extrabold mb-2 text-center text-[#2b1600]"
+    >
+      O que você sente?
+    </h2>
+    <p class="mb-8 text-center text-lg text-[#2b1600]">
+      Marque onde dói ou incomoda e veja quais especialidades da Dra. Luiza
+      cuidam disso.
+    </p>
+    <app-mapa-corporal
+      (levarParaPreAtendimento)="receberDoMapaCorporal($event)"
+    />
+  </div>
+</section>
+
 <section id="tratamento" class="hero bg-primary min-h-screen">
   <div
     class="hero-content flex-col lg:flex-row pt-10 sm:mt-8 md:pt-5 lg:pt-8 xl:pt-10"
   >
     <div class="px-2">
-      <h3 class="text-4xl font-bold mb-2">
+      <h2 class="text-4xl font-bold mb-2">
         Pare de conviver com o problema e trate a
         <span class="underline underline-offset-3 decoration-8 decoration-white"
-          >RAÍZ</span
+          >RAIZ</span
         >!
-      </h3>
+      </h2>
       <p class="font-light">
         Dra. Luiza Moneta é Fisioterapeuta com mais de 13 anos de experiência,
         graduada pela UFPE e pós-graduada em Gerontologia. Conta com uma equipe
@@ -965,7 +988,7 @@
           class="btn btn-secondary btn-lg rounded-full mt-5"
           title="Nossas Especialidades"
         >
-          Saiba mais...
+          Conheça as especialidades
         </a>
       </p>
     </div>
@@ -991,7 +1014,7 @@
         class="w-full md:w-auto md:max-w-sm rounded-4xl mt-3 sm:mt-0"
       />
       <div class="pt-10 md:pt-0">
-        <h3 class="text-4xl font-bold mb-2">Nossas Especialidades</h3>
+        <h2 class="text-4xl font-bold mb-2">Nossas Especialidades</h2>
         <p class="font-light">Cuidar de você é a nossa especialidade</p>
         <ul class="mt-5 text-xl">
           <li class="font-normal mb-2">
@@ -1052,7 +1075,7 @@
             >
             <span class="bg-secondary"
               >Recuperação de lesões musculoesqueléticas, cirurgias ortopédicas,
-              fraturas, tendinitis e mais. Estamos ao seu lado para devolver o
+              fraturas, tendinites e mais. Estamos ao seu lado para devolver o
               movimento, fortalecer o corpo e restaurar a confiança nas suas
               atividades do dia a dia.</span
             >
@@ -1064,7 +1087,7 @@
             <span class="bg-secondary"
               >Alívio da dor e melhora da mobilidade em casos de fibromialgia,
               artrite reumatoide, lúpus e outras condições reumatológicas.
-              oferecemos um cuidado atento, voltado ao alívio da dor, ao aumento
+              Oferecemos um cuidado atento, voltado ao alívio da dor, ao aumento
               da mobilidade e ao bem-estar integral.</span
             >
           </li>
@@ -1125,7 +1148,7 @@
     class="hero-content flex-col lg:flex-row pt-10 sm:mt-8 md:pt-5 lg:pt-8 xl:pt-10"
   >
     <div class="px-4">
-      <h3 class="text-4xl font-bold mb-2">Escolha a Dra. Luiza!</h3>
+      <h2 class="text-4xl font-bold mb-2">Escolha a Dra. Luiza!</h2>
       <ul class="mt-5 text-xl">
         <li class="font-normal mb-2">
           Transformamos <strong>sessões em momentos leves</strong> e cheios de
@@ -1218,7 +1241,7 @@
               checked="checked"
             />
           </div>
-          <time class="text-xs opacity-50">9 meses atrás</time>
+          <time class="text-xs opacity-80">9 meses atrás</time>
         </div>
         <div class="chat-bubble bg-secondary text-secondary-content text-sm">
           Ótima fisioterapeuta com muito conhecimento e experiência. Sabe usar
@@ -1267,7 +1290,7 @@
               checked="checked"
             />
           </div>
-          <time class="text-xs opacity-50">11 meses atrás</time>
+          <time class="text-xs opacity-80">11 meses atrás</time>
         </div>
         <div class="chat-bubble bg-secondary text-secondary-content text-sm">
           Luiza foi uma surpresa na minha vida. Sempre alegre, nos trata com um
@@ -1305,7 +1328,7 @@
     >
       <div class="px-4">
         <div class="text-center md:text-left">
-          <h3 class="text-4xl font-extrabold">Agendamento</h3>
+          <h2 class="text-4xl font-extrabold">Agendamento</h2>
           <p class="mt-2">
             <span class="bg-secondary"
               >{{ saudacao + "! " }}<br />
@@ -1326,7 +1349,7 @@
               <p class="text-xs uppercase tracking-[0.3em] text-primary">
                 Chat de pré-atendimento
               </p>
-              <h4 class="text-xl font-bold text-secondary-content">Luiza IA</h4>
+              <h3 class="text-xl font-bold text-secondary-content">Luiza IA</h3>
             </div>
             <div class="text-right">
               @if (isFallbackMode) {
@@ -1387,7 +1410,7 @@
                 <div
                   class="chat-bubble whitespace-pre-line"
                   [class.bg-primary]="message.role === 'assistant'"
-                  [class.text-white]="message.role === 'assistant'"
+                  [class.text-primary-content]="message.role === 'assistant'"
                   [class.bg-secondary]="message.role === 'user'"
                   [class.text-secondary-content]="message.role === 'user'"
                 >
@@ -1445,9 +1468,9 @@
                   <p class="text-xs uppercase tracking-[0.3em] text-primary">
                     Resumo do pré-atendimento
                   </p>
-                  <h5 class="text-2xl font-bold text-primary">
+                  <h4 class="text-2xl font-bold text-primary">
                     Prontinho, {{ formatarCampo(dadosUsuario.nome) }}.
-                  </h5>
+                  </h4>
                   <p class="text-sm text-neutral/75">
                     @if (userCopyEmailAvailable) {
                       O resumo completo segue por e-mail com a equipe, e o
@@ -1731,7 +1754,7 @@
                 [formControl]="mensagemControl"
                 (input)="sincronizarMensagemDoCampo($event)"
                 class="textarea textarea-primary min-h-28 w-full bg-white/75 text-neutral"
-                placeholder="Ex.: Meu nome é Marina, tenho 62 anos, moro na Zona Norte do Recife, estou com tontura há 3 semanas e meu WhatsApp é (81) 98131-0778..."
+                placeholder="Ex.: Meu nome é Marina, tenho 62 anos, moro na Zona Norte do Recife, estou com tontura há 3 semanas e meu WhatsApp é (81) 99999-0000..."
                 autocomplete="off"
               ></textarea>
               <div
@@ -1741,7 +1764,7 @@
                   Ao continuar, seus dados serão usados no pré-atendimento
                   online e na continuação pelo WhatsApp. Para acionar a IA,
                   informe em alguma mensagem um WhatsApp com DDD e/ou e-mail
-                  válido. v2
+                  válido.
                 </p>
                 <button
                   type="submit"
@@ -1778,12 +1801,12 @@
     <h2 class="text-3xl sm:text-4xl font-extrabold mb-1 text-center">
       Dicas para Evitar Hábitos Ruins
     </h2>
-    <h4 class="text-lg sm:text-xl font-light mb-5 text-center">
+    <p class="text-lg sm:text-xl font-light mb-5 text-center">
       A Dra. Luiza alerta contra práticas que podem agravar sua saúde:
-    </h4>
+    </p>
     <dl class="flex gap-4 md:gap-6 flex-col md:flex-row px-4 sm:px-0">
       <div class="pb-4 flex flex-col">
-        <span class="mb-2">
+        <dt class="text-xl font-semibold mb-1"><span class="mb-2 block" aria-hidden="true">
           <svg
             version="1.0"
             id="Layer_1"
@@ -1817,7 +1840,6 @@
             </g>
           </svg>
         </span>
-        <dt class="text-xl font-semibold mb-1">
           Tomar remédios sem orientação
         </dt>
         <dd class="text-base leading-relaxed">
@@ -1826,7 +1848,7 @@
         </dd>
       </div>
       <div class="flex flex-col">
-        <span class="mb-2">
+        <dt class="text-xl font-semibold mb-1"><span class="mb-2 block" aria-hidden="true">
           <svg
             width="32px"
             height="32px"
@@ -1851,14 +1873,13 @@
               ></path>
             </g>
           </svg>
-        </span>
-        <dt class="text-xl font-semibold mb-1">Sedentarismo</dt>
+        </span>Sedentarismo</dt>
         <dd class="text-base leading-relaxed">
           Contribui para dores, fraqueza muscular e piora da mobilidade.
         </dd>
       </div>
       <div class="flex flex-col">
-        <span class="mb-2">
+        <dt class="text-xl font-semibold mb-1"><span class="mb-2 block" aria-hidden="true">
           <svg
             width="32px"
             height="32px"
@@ -1894,8 +1915,7 @@
               ></path>
             </g>
           </svg>
-        </span>
-        <dt class="text-xl font-semibold mb-1">Não procurar um profissional</dt>
+        </span>Não procurar um profissional</dt>
         <dd class="text-base leading-relaxed">
           Atrasar o tratamento pode agravar condições e prolongar o desconforto.
         </dd>
@@ -1974,6 +1994,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer
   class="footer footer-horizontal footer-center bg-primary text-secondary p-10"
@@ -1984,8 +2005,8 @@
       alt="Luiza Moneta"
       class="w-40"
     />
-    <small>CREFITO 170005-F</small>
-    <p class="font-bold max-w-md">
+    <small class="text-[#2b1600]">CREFITO 170005-F</small>
+    <p class="font-bold max-w-md text-[#2b1600]">
       Transforme seu bem-estar, redescubra o prazer de se mover e viva uma vida
       plena – porque você merece o melhor cuidado para o seu corpo e sua saúde!
     </p>
@@ -1996,9 +2017,11 @@
         href="https://www.instagram.com/dra.luizamoneta/"
         target="_blank"
         rel="noopener noreferrer"
-        title="instagram Dra. Luiza Moneta"
-      >
+      
+        aria-label="Instagram da Dra. Luiza Moneta (abre em nova aba)">
         <svg
+          aria-hidden="true"
+          focusable="false"
           height="32px"
           width="32px"
           version="1.1"
@@ -2029,9 +2052,11 @@
         href="https://maps.app.goo.gl/7yRQa6Mx51sYfXR77"
         target="_blank"
         rel="noopener noreferrer"
-        title="Google Maps da Dra. Luiza Moneta"
-      >
+      
+        aria-label="Google Maps da Dra. Luiza Moneta (abre em nova aba)">
         <svg
+          aria-hidden="true"
+          focusable="false"
           width="32px"
           height="32px"
           viewBox="0 0 48 48"
@@ -2117,8 +2142,11 @@
         }}?text=Olá, quero agendar uma consulta"
         target="_blank"
         rel="noopener noreferrer"
-      >
+      
+        aria-label="WhatsApp da Dra. Luiza Moneta (abre em nova aba)">
         <svg
+          aria-hidden="true"
+          focusable="false"
           width="32px"
           height="32px"
           viewBox="0 0 24 24"
